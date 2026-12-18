@@ -1,7 +1,7 @@
-django==4.2.7
-python-dotenv==1.0.0
-psycopg==3.1.10
-djangorestframework==3.14.0
-djangorestframework-api-key==2.3.0
-django-jutil==3.12.16
-mysqlclient==2.2.0
+django==5.2.20
+python-dotenv==1.2.4
+psycopg==3.3.10
+djangorestframework==3.18.3
+djangorestframework-api-key==3.1.0
+django-jutil==4.3.12
+mysqlclient==2.3.2
