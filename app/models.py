@@ -62,6 +62,10 @@ class ProjectAPIKey(models.Model):
         blank=True,
     )
 
+class MyUUIDField(models.UUIDField):
+    def __init__(self, *args, **kwargs):
+        kwargs['max_length'] = 36  # newer django drop from 36 to 32
+        super(models.UUIDField, self).__init__(*args, **kwargs)
 
 class LogResult(models.Model):
     status_code = models.IntegerField(verbose_name=_("status code"))
@@ -78,7 +82,7 @@ class LogResult(models.Model):
         on_delete=models.CASCADE,
         related_name="logresult_set",
     )
-    view_token = models.UUIDField(verbose_name=_("view token"), default=uuid.uuid4, editable=False, blank=True, null=True)
+    view_token = MyUUIDField(verbose_name=_("view token"), default=uuid.uuid4, editable=False, blank=True, null=True)
 
     def __str__(self):
         return str(self.created)
